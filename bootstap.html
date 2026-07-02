@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bootstrap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8d5a3;
+      --dark: #1a1610;
+      --dark-mid: #2c2519;
+      --cream: #f5f0e8;
+      --cream-dark: #ede4d0;
+      --text: #3a3020;
+      --muted: #7a6e5a;
+    }
+ 
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    body {
+      background-color: var(--dark);
+      color: var(--cream);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+ 
+    /* ── Background texture ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% -10%, #3d2e0a44, transparent),
+        radial-gradient(ellipse 60% 40% at 90% 110%, #2a1f0633, transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+ 
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 32px 80px;
+    }
+ 
+    /* ── Header ── */
+    header {
+      text-align: center;
+      padding-bottom: 48px;
+      border-bottom: 1px solid #c9a84c44;
+      animation: fadeDown .8s ease both;
+    }
+ 
+    .restaurant-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 7vw, 4.8rem);
+      font-weight: 300;
+      letter-spacing: .12em;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+ 
+    .restaurant-tagline {
+      margin-top: 10px;
+      font-size: .75rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: .8;
+    }
+ 
+    .ornament {
+      display: block;
+      margin: 18px auto 0;
+      color: var(--gold);
+      opacity: .6;
+      font-size: 1.1rem;
+      letter-spacing: .5em;
+    }
+ 
+    /* ── Section ── */
+    .menu-section {
+      margin-top: 56px;
+      animation: fadeUp .7s ease both;
+    }
+    .menu-section:nth-of-type(2) { animation-delay: .15s; }
+    .menu-section:nth-of-type(3) { animation-delay: .3s; }
+    .menu-section:nth-of-type(4) { animation-delay: .45s; }
+ 
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+ 
+    .section-header::before,
+    .section-header::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold) 60%, transparent);
+      opacity: .4;
+    }
+    .section-header::before { background: linear-gradient(to left, transparent, var(--gold) 60%, transparent); }
+ 
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+ 
+    /* ── Menu list ── */
+    .menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+ 
+    .menu-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      gap: 12px 24px;
+      padding: 18px 0;
+      border-bottom: 1px solid #ffffff0d;
+      transition: background .25s;
+      border-radius: 4px;
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item:hover { background: #ffffff06; }
+ 
+    .item-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: .03em;
+    }
+ 
+    .item-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      white-space: nowrap;
+      grid-row: 1;
+      grid-column: 2;
+    }
+ 
+    .item-desc {
+      grid-column: 1 / -1;
+      font-size: .8rem;
+      color: var(--muted);
+      letter-spacing: .02em;
+      line-height: 1.55;
+      margin-top: -6px;
+    }
+ 
+    /* ── Footer ── */
+    footer {
+      margin-top: 64px;
+      text-align: center;
+      animation: fadeUp .7s .5s ease both;
+    }
+ 
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      opacity: .4;
+      margin: 0 auto 28px;
+    }
+ 
+    .contact-link {
+      display: inline-block;
+      font-size: .72rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid #c9a84c55;
+      padding: 12px 28px;
+      border-radius: 2px;
+      transition: background .25s, color .25s, border-color .25s;
+    } N
+    .contact-link:hover {
+      background: var(--gold);
+      color: var(--dark);
+      border-color: var(--gold);
+    }
+ 
+    .footer-note {
+      margin-top: 28px;
+      font-size: .7rem;
+      color: #ffffff22;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+ 
+    /* ── Animations ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+    
+<nav class="navbar navbar-expand-lg bg-dark" >
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">mon portfolio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">A propos</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">projets</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">contact</a>
+        </li>
+      </ul>
+        
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<!-- entete -->
+ <header>
+    <div>
+    <img src="./images/p animes.jpg" alt="Profile Image" width="200" height="200" class="rounded-circle" mb-3/>
+        <h1>Bonjour je suis Don Abdoul</h1>
+        <p>Je suis un développeur web passionné</p>
+
+    </div>
+ </header>
+
+   <!-- section acceuil avec video -->
+     <section>
+        <h2>Acceuil</h2>
+        <table border="1"></table>
+        <p class="welcome">Bienvenue sur mon portofolio</p>
+
+        <h3>video de présentation</h3>
+        <video width="400" controls>
+            <source src="video/mp4">
+            votre navigateur ne supporte pas la video
+        </video>
+     </section>
+
+
+     <!--À propos avec audio -->
+        <section>
+            <h2>À propos</h2>
+            <table border="1"></table>
+            <p>je suis etudiants en developpement web</p>
+
+            <h3>musique</h3>
+            <audio controls>
+                <source src="" type="audio/mpeg">
+            </audio>
+
+            <h3>mes passions</h3>
+            <ul>
+                <li>le Code</li>
+                <li>la Conduite</li>
+                <li>le sport</li>
+            </ul>
+        </section>
+
+        <!--expérience personnelle -->
+        <section>
+            <h2>expérience professionnelle</h2>
+            <table border="1"></table>
+            <p><strong>2026- stage développeur web</strong> <br> integratione pages html/css. </p>
+
+            <p><strong>2025- freelance</strong> <br> création de petits sites internet. </p>
+
+        <h3>liens utiles</h3>
+
+
+        <ul>
+            <li><a href="#">Mes projets</a></li>
+            <li><a href="#">Mon github</a></li>
+        </ul>
+        </section>
+
+
+       <!-- section cv avec tableau -->
+         <section>
+          <h2>cv</h2>
+          <table border="1">
+            <tr>
+              <th>Année</th>
+              <th>Formation</th>
+            </tr>
+            <tr>
+              <td>2025-2026</td>
+              <td>developpement web</td>
+            </tr>
+            <tr>
+              <td>2024-2025</td>
+              <td>BTS</td>
+            </tr>
+
+          </table>
+          </section>
+
+
+          <!-- contact avec formulaire -->
+            <section>
+                <h2>contact</h2>
+                <table border="2"></table>
+                <form>
+                    <label for="name">Nom:</label>
+                    <input type="text" id="name" name="name"><br><br>
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email"><br><br>
+
+                    <label for="message">Message:</label><br>
+                    <textarea id="message" name="message" rows="4" cols="50"></textarea><br><br>
+                    <button type="submit">envoyer</button>
+
+                    
+                </form>
+            </section>
+
+            <!-- pied de page -->
+            <footer>
+                <p>&copy; 2026 - Mon portofolio</p>
+            </footer>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
